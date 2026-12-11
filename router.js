@@ -40,15 +40,12 @@ async function obterProdutos(nome, categoria) {
     if (nome && categoria) {
         url = `${API_URL}?limit=0&select=${CAMPOS}`;
     }
-    // Pesquisa somente pelo nome
     else if (nome) {
         url = `${API_URL}/search?q=${encodeURIComponent(nome)}&limit=0&select=${CAMPOS}`;
     }
-    // Filtra somente pela categoria
     else if (categoria) {
         url = `${API_URL}/category/${encodeURIComponent(categoria)}?limit=0&select=${CAMPOS}`;
     }
-    // Consulta todos os produtos
     else {
         url = `${API_URL}?limit=0&select=${CAMPOS}`;
     }
@@ -134,7 +131,6 @@ async function listarProdutos(req, res) {
 
         let produtos = await obterProdutos(nome, categoria);
 
-        // Ordenação
         if (ordenarPor) {
             produtos.sort((a, b) => {
                 let comparacao;
@@ -149,7 +145,6 @@ async function listarProdutos(req, res) {
             });
         }
 
-        // Paginação
         const total = produtos.length;
         const totalPaginas = Math.ceil(total / quantidade);
         const inicio = (pagina - 1) * quantidade;
@@ -181,7 +176,6 @@ async function listarProdutos(req, res) {
     }
 }
 
-// IMPORTANTE: rotas específicas antes da rota com :id
 
 // GET /api/produtos/buscar?nome=phone
 router.get('/produtos/buscar', async (req, res) => {
@@ -246,7 +240,6 @@ router.get('/produtos/:id', async (req, res) => {
 });
 
 // GET /api/produtos
-// Também aceita filtros, ordenação e paginação
 router.get('/produtos', (req, res) => {
     return listarProdutos(req, res);
 });
